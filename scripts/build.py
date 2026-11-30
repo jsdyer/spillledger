@@ -65,6 +65,7 @@ def build(root=ROOT):
         base = "https://coolcode.ca" + tool["url"]
         dataset = {"@context": "https://schema.org", "@type": "Dataset", "name": tool["dataset"]["title"],
                    "description": tool["data_info"]["detail"], "url": base, "isBasedOn": edition["source"],
+                   "creator": {"@type": "Organization", "name": "CoolCode", "url": "https://coolcode.ca/"},
                    "distribution": {"@type": "DataDownload", "encodingFormat": "application/json",
                                     "contentUrl": base + tool["dataset"]["file"]}}
         page = page.replace("{{DATASET}}", json.dumps(dataset, ensure_ascii=False).replace("<", "\\u003c"))
