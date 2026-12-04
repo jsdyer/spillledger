@@ -209,6 +209,8 @@ def profile(path, r, edition, neighbours, stages):
     if len(r['claims']) > 1:
         body.append('<p>The recovery entry covers all claimants together.</p>')
     body.append(source(edition, r['page']) + '</section><section><h2>Compare records</h2>')
+    body.append('<p>'+link(relative(path,'shared-places/')+'?incident='+r['key'],'Look for federal inventory sites by reported place')+
+                '. A shared place cannot establish that this incident affected a site.</p>')
     comparisons = [(province_path(province), f'{province} report section')]
     if len(neighbours) > 1:
         comparisons.append((place_path(province, place), f'{place} incidents ({len(neighbours)})'))
@@ -275,14 +277,16 @@ def write_results(stage, tool, edition):
         path = province_path(province)
         heading = f'{province} marine incident records'
         desc = f'{len(rows)} incidents appear in the {province} section of the {year} annual report. Compare the vessels, incident dates and published financial records.'
-        write(path, heading, heading, desc, place_links(path, province) + '<section><h2>Incidents by date</h2>' + case_list(path, rows, edition) + '</section>')
+        from shared import CODES
+        compare='<p>'+link(relative(path,'shared-places/')+'?region='+CODES[province],'Compare locations with federal inventory sites')+'</p>'
+        write(path, heading, heading, desc, compare + place_links(path, province) + '<section><h2>Incidents by date</h2>' + case_list(path, rows, edition) + '</section>')
     for (province, place), rows in places.items():
         if len(rows) < 2:
             continue
         path = place_path(province, place)
         heading = f'Marine incident records for {place}'
         desc = f'{len(rows)} incidents list {place} in the {province} section of the {year} report. Compare the incident dates, submitted claims and recorded outcomes.'
-        write(path, heading + ' · ' + province, heading, desc, '<section><h2>Compare incidents</h2>' + case_list(path, rows, edition) + '</section><p>' + local(path, province_path(province), f'All {province} records') + '</p>')
+        write(path, heading + ' · ' + province, heading, desc, '<p>'+link(relative(path,'shared-places/')+'?incident='+rows[0]['key'],'Check this place in the federal site comparison')+'</p><section><h2>Compare incidents</h2>' + case_list(path, rows, edition) + '</section><p>' + local(path, province_path(province), f'All {province} records') + '</p>')
     for key, rows in stages.items():
         path = stage_path(key)
         heading, explanation = STAGES[key]
@@ -292,10 +296,13 @@ def write_results(stage, tool, edition):
     body = ''
     if example:
         body = '<section class="feature"><h2>Start with one incident</h2><p>' + local(index, profile_path(example), example['name'] + ' at ' + example['place']) + ' · ' + e(summary(example)) + '</p></section>'
+    body += '<p>'+local(index,'shared-places/','Compare marine cases with federal contaminated sites by place')+'</p>'
     body += '<section><h2>Choose a report section</h2>' + group_list(index, [(province_path(p), p, len(rs)) for p, rs in sorted(provinces.items())]) + '</section>'
     body += '<section><h2>Compare financial stages</h2>' + group_list(index, [(stage_path(k), STAGES[k][0], len(stages[k])) for k in STAGES if stages.get(k)]) + '</section>' + place_links(index)
     body += '<section><h2>Incidents by date</h2>' + case_list(index, records, edition) + '</section>'
     write(index, 'Marine pollution claims by incident, place and financial stage', 'Marine incident records', f'Browse {len(records)} incidents in the {year} federal compensation report across six provinces and Nunavut. Start with a vessel, a location or a financial stage.', body)
+    from shared import publish
+    publish(stage,edition,year,summary,write)
     sitemap = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for p in sorted(pages):
         ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = base + p

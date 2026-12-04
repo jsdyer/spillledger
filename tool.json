@@ -1,7 +1,7 @@
 {
   "id": "spillledger",
   "title": "Spill Ledger",
-  "description": "Follow marine pollution incidents across six provinces and Nunavut through claims, offers and recoveries.",
+  "description": "Follow marine pollution claims, offers and recoveries across six provinces and Nunavut. Compare reported places with federal inventory sites.",
   "category": "disclosures",
   "tags": [
     "coast",
@@ -15,7 +15,9 @@
     "New Brunswick",
     "Quebec",
     "Ontario",
-    "Nunavut"
+    "Nunavut",
+    "contaminated sites",
+    "marine pollution"
   ],
   "icon": "file-check-2",
   "url": "/spillledger/",

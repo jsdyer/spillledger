@@ -74,6 +74,20 @@ def main():
                     assert "$375,000.00 recovered on 2022-01-06" in saved.locator("main").inner_text()
                     assert saved.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                     native.close()
+                # Stand in for the independently deployed inventory during isolated CI.
+                page.route('**/toxic-ground/data/places.json',lambda route:route.fulfill(json={
+                    'retrieved':'2026-12-04','firstFiscal':'2005-2006','lastFiscal':'2023-2024',
+                    'places':[{'region':'NS','place':'Lunenburg','count':1}]}))
+                page.route('**/toxic-ground/data/NS.json',lambda route:route.fulfill(json=[
+                    {'group':'NS','place':'Lunenburg','title':'Test wharf','status':'Closed','id':'fixture',
+                     'owner':'Test custodian','years':[['2005-2006']],'media':[['Test substance','Sediment']]}]))
+                page.goto(base+'shared-places/')
+                page.locator('#sites a').wait_for()
+                assert 'No spill' in page.locator('#marine').inner_text()
+                assert '2005-2006' in page.locator('#sites').inner_text()
+                page.fill('#search-sites','no matching substance')
+                assert page.locator('#sites a').count()==0
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: source records, filters, CSV download and mobile layout")

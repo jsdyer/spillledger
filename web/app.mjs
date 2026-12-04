@@ -75,6 +75,7 @@ try {
       ? sourceLink("Read the incident record and compare related cases", "./records/incidents/" + r.key + "/")
       : sourceLink("Find this entry in the incident directory", "./records/#" + r.key);
     byId("saved-record").replaceChildren(saved);
+    byId("site-context").replaceChildren(sourceLink("Look up "+r.place+" in the federal site comparison","./shared-places/?incident="+encodeURIComponent(r.key)),document.createTextNode(". A shared place does not establish a common cause."));
     csv = [
       [
         "incident",

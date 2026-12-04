@@ -7,12 +7,20 @@ Search the federal ship-source pollution compensation report by vessel, harbour,
 ## Try it
 
 <!-- coolcode:guide -->
+Open Shared places to compare marine incidents with federal inventory sites. In Lunenburg, the Fund describes the 2021 Primo case as “No spill”, while Railway Wharf already has a fiscal entry in 2005–06. A shared name cannot identify the source of contamination.
+
 The June 2015 Farley Mowat incident in Shelburne has separate claims by the town and the Canadian Coast Guard. Open its incident record to compare each claimant’s submission and offer alongside the shared recovery entry. Browse the other multi-claimant incidents or compare recoveries across cases.
 <!-- /coolcode:guide -->
 
 ## Browse the records
 
 The [incident directory](https://coolcode.ca/spillledger/records/) includes the full saved edition, links by the geographic section in the report, repeated reported locations and financial stage. Incident pages show the original PDF page for each claim and the incident-wide recovery. Records without a financial entry remain in the directory, including the report’s description, status, PDF page and exact explorer selection. The named Europe incident also links to a navigation aid in the same bay. Individual pages and comparison lists are generated during each build.
+
+## Comparing places with Toxic Ground
+
+[Shared places](https://coolcode.ca/spillledger/shared-places/) reads the two independently dated public indexes and loads the selected inventory region on demand. Open a case from Spill Ledger or start with an inventory site to keep it at the top of the comparison. Use the substance, medium and status controls to narrow the federal records. The two project paths must be served on the same origin for the comparison. Each main explorer still works independently.
+
+The build writes `data/places.json` from the reviewed Fund edition. Toxic Ground supplies its own place counts and regional site files. Full matches require the same province or territory and place after normalizing case, accents, apostrophes and spacing. A separate partial match accepts a final comma-delimited locality when the full location did not match. We infer neither distance nor causation. There is no shared incident-to-site identifier. Fund claims and recoveries cannot be added to or reconciled with site expenditures from these files alone.
 
 ## Sources and interpretation
 

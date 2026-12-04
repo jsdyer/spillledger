@@ -297,3 +297,13 @@ nav { flex-wrap: wrap; }
   .mast h1 { font-size: clamp(1.95rem, 8vw, 3.1rem); overflow-wrap: anywhere; }
   .claim dl { grid-template-columns: minmax(6rem, 36%) minmax(0, 1fr); }
 }
+
+.shared-controls,.shared-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.3rem}
+.shared-grid>section,.shared-controls label{min-width:0;overflow-wrap:anywhere}
+.shared-grid select,.shared-controls select,.shared-grid input{width:100%;min-width:0}
+.shared-grid label{display:block;margin-block:.7rem}
+.shared-grid article{margin:.9rem 0;padding:1rem;border-left:3px solid var(--ink);background:var(--wash)}
+.shared-grid article p{margin:.55rem 0}
+#editions{font-size:.88rem}
+#more-sites[hidden]{display:none}
+@media(max-width:720px){.shared-controls,.shared-grid{grid-template-columns:minmax(0,1fr)}}
