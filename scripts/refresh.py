@@ -1,11 +1,14 @@
 """Extract incident and claim rows from the fund's general claims table."""
+from collections import Counter
 from datetime import date
 import re
 import pymupdf
 from source_io import archives, archived, publish
 
 DATE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
-PROVINCES = {"British Columbia","Nova Scotia"}
+# Reviewed general-process table, after joining the two Farley Mowat rows.
+EXPECTED = {"British Columbia": 70, "Nova Scotia": 11, "Newfoundland and Labrador": 22,
+            "New Brunswick": 3, "Quebec": 8, "Ontario": 6, "Nunavut": 1}
 def lines(cell):
     return [s.strip() for s in (cell or "").splitlines() if s.strip()]
 
@@ -25,8 +28,8 @@ def assemble(pdf):
                         province = incident.strip()
                         current = None
                         continue
-                    if province not in PROVINCES:
-                        continue
+                    if province not in EXPECTED:
+                        raise ValueError(f"Unexpected report section on page {page_number}")
                     if spacer:
                         raise ValueError(f"Unexpected table layout on page {page_number}")
                     if incident:
@@ -43,8 +46,6 @@ def assemble(pdf):
                     current["claims"].append(dict(submission=lines(claim),decision=lines(decision),status=status.strip(),page=page_number))
                     if not incident and recovery and lines(recovery)!=current["recovery"]:
                         raise ValueError("Additional recovery cell requires review")
-    if {r["province"] for r in incidents} != PROVINCES or len(incidents)<60:
-        raise ValueError("Incomplete incident table")
     merged = {}
     for record in incidents:
         key = (record["province"], record["name"], record["date"], record["place"])
@@ -56,7 +57,9 @@ def assemble(pdf):
         else:
             merged[key] = record
     incidents = list(merged.values())
-    return dict(start=2024,end=2024,coverage="BC and Nova Scotia · 2023–24 report",
+    if Counter(r["province"] for r in incidents) != EXPECTED or sum(len(r["claims"]) for r in incidents) != 127:
+        raise ValueError("Incomplete general-process table")
+    return dict(start=2024,end=2024,coverage="Six provinces and Nunavut · 2023–24 report",
                 count=len(incidents), records=incidents, source=archives()[0]["url"])
 
 

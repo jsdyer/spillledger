@@ -286,7 +286,7 @@ def write_results(stage, tool, edition):
     for key, rows in stages.items():
         path = stage_path(key)
         heading, explanation = STAGES[key]
-        desc = f'{len(rows)} incidents in the {year} BC and Nova Scotia report sections. {explanation}'
+        desc = f'{len(rows)} incidents in the {year} general-process table. {explanation}'
         write(path, heading + ' in marine pollution records', heading, desc, '<section><h2>Compare the records</h2>' + case_list(path, rows, edition, key) + '</section>')
     example = next((r for r in records if (r['name'], r['date']) == ('Cormorant', '2015-02-27') and r['has_profile']), next((r for r in records if r['has_profile']), None))
     body = ''
@@ -295,7 +295,7 @@ def write_results(stage, tool, edition):
     body += '<section><h2>Choose a report section</h2>' + group_list(index, [(province_path(p), p, len(rs)) for p, rs in sorted(provinces.items())]) + '</section>'
     body += '<section><h2>Compare financial stages</h2>' + group_list(index, [(stage_path(k), STAGES[k][0], len(stages[k])) for k in STAGES if stages.get(k)]) + '</section>' + place_links(index)
     body += '<section><h2>Incidents by date</h2>' + case_list(index, records, edition) + '</section>'
-    write(index, 'Marine pollution claims by incident, place and financial stage', 'Marine incident records', f'Browse {len(records)} incidents in the {year} federal compensation report for British Columbia and Nova Scotia. Start with a vessel, a location or a financial stage.', body)
+    write(index, 'Marine pollution claims by incident, place and financial stage', 'Marine incident records', f'Browse {len(records)} incidents in the {year} federal compensation report across six provinces and Nunavut. Start with a vessel, a location or a financial stage.', body)
     sitemap = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for p in sorted(pages):
         ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = base + p

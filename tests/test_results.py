@@ -82,7 +82,7 @@ class ResultPages(unittest.TestCase):
         self.assertIn('#page=70', europe)
 
     def test_new_record_materializes_and_changed_sort_keeps_links(self):
-        example = deepcopy(self.edition['records'][0])
+        example = deepcopy(next(r for r in self.edition['records'] if r['name'] == 'Cormorant' and r['date'] == '2015-02-27'))
         example.update(name='Test Ship', date='2024-02-13')
         self.edition['records'].insert(0, example)
         self.edition['count'] += 1

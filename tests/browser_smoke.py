@@ -57,6 +57,12 @@ def main():
                 page.wait_for_function("document.querySelector('#name').textContent.includes('Farley Mowat')")
                 assert "Farley Mowat" in page.locator("#incident option:checked").inner_text()
                 assert page.locator("#claims .claim").count() == 2
+                page.locator("#province").select_option("Nunavut")
+                assert "Akademik Ioffe" in page.locator("#name").inner_text()
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.locator("#province").select_option("Quebec")
+                page.locator("#search").fill("Québec")
+                assert page.locator("#incident option").count() == 8
                 for width in (390, 1280):
                     native = browser.new_context(java_script_enabled=False, viewport={"width": width, "height": 844})
                     saved = native.new_page()

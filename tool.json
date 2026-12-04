@@ -1,7 +1,7 @@
 {
   "id": "spillledger",
   "title": "Spill Ledger",
-  "description": "Follow marine pollution incidents in BC and Nova Scotia through claims, offers and recoveries.",
+  "description": "Follow marine pollution incidents across six provinces and Nunavut through claims, offers and recoveries.",
   "category": "disclosures",
   "tags": [
     "coast",
@@ -10,7 +10,12 @@
     "oil",
     "harbours",
     "Nova Scotia",
-    "British Columbia"
+    "British Columbia",
+    "Newfoundland and Labrador",
+    "New Brunswick",
+    "Quebec",
+    "Ontario",
+    "Nunavut"
   ],
   "icon": "file-check-2",
   "url": "/spillledger/",
@@ -22,7 +27,7 @@
     "title": "Marine pollution claims by incident, place and financial stage"
   },
   "dataset": {
-    "title": "BC and Nova Scotia marine pollution claims in the 2023–24 report",
+    "title": "Canadian marine pollution claims in the 2023–24 report",
     "file": "data/edition.json",
     "format": "JSON"
   },

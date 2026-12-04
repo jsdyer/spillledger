@@ -13,8 +13,8 @@ try {
   const data = await loadEdition("incidents"),
     records = data.records;
   choices("province", [
-    ["all", "Both provinces"],
-    ...[...new Set(records.map((r) => r.province))].sort().map((p) => [p, p]),
+    ["all", `All areas (${records.length})`],
+    ...[...new Set(records.map((r) => r.province))].sort().map((p) => [p, `${p} (${records.filter((r) => r.province === p).length})`]),
   ]);
   const states = [
     ...new Set(records.flatMap((r) => r.claims.map((c) => c.status))),
